@@ -9,7 +9,7 @@ import qualified Codec.Picture.Metadata.Exif as Exif
 import qualified Codec.Picture.Types as JPT
 import Control.Monad (filterM, forM_)
 import qualified Data.ByteString.Lazy as LBS
-import Data.List (stripPrefix)
+import Data.List (intercalate, stripPrefix)
 import Data.Maybe (fromMaybe)
 import Data.Ord (Down (..), comparing)
 import qualified Data.Text as T
@@ -134,7 +134,7 @@ main = hakyllWith config $ do
             allPosts <- recentFirst =<< loadAll "posts/*"
             pinned <- filterM (isPinnedPost . itemIdentifier) allPosts
             postsForPage <- recentFirst =<< loadAll pattern
-            tagCloud <- renderTagList (sortTagsBy (comparing $ Down . length . snd) tags)
+            tagCloud <- renderTagChips (sortTagsBy (comparing $ Down . length . snd) tags)
             let paginateCtx = paginateContext pag pageNumber
             let indexCtx =
                     listField "posts" tagsCtx (return postsForPage)
@@ -224,3 +224,16 @@ isPinnedPost :: Identifier -> Compiler Bool
 isPinnedPost i = do
     md <- getMetadata i
     pure $ fromMaybe "" (lookupString "pinned" md) == "true"
+
+renderTagChips :: Tags -> Compiler String
+renderTagChips =
+    renderTags makeChip (intercalate "\n")
+  where
+    makeChip tag url count _ _ =
+        "<a class=\"tag-chip\" href=\""
+            ++ escapeHtml url
+            ++ "\" rel=\"tag\"><span class=\"tag-name\">"
+            ++ escapeHtml tag
+            ++ "</span><span class=\"tag-count\">"
+            ++ show count
+            ++ "</span></a>"
