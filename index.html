@@ -14,22 +14,29 @@
         <link rel="stylesheet" href="./css/glide.core.min.css" />
         <link rel="stylesheet" href="./css/glide.theme.min.css" />
         <link rel="stylesheet" href="./css/default.css" />
-        <script src="./js/glide.min.js">
+        <script src="./js/glide.min.js"></script>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
         <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
         <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
     </head>
     <body>
         <header>
-            <div class="logo">
-                <a href="./">Dan Vonk</a>
+            <div class="header-bar">
+                <div class="logo">
+                    <a href="./">Dan Vonk</a>
+                </div>
+                <nav>
+                    <a href="./about.html">About</a>
+                    <a href="./readinglist.html">Reading List</a>
+                </nav>
             </div>
-            <nav>
-                <a href="./about.html">About</a>
-                <a href="./readinglist.html">Reading List</a>
-            </nav>
-            <div class="embellished-hr">
-              <span class="fleurons">🙥 🙧</span>
+            <div class="embellished-hr" role="separator" aria-hidden="true">
+              <span class="fleurons">
+                <svg class="fleuron-svg" viewBox="0 0 216 64" width="54" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path id="fleuron-leaf" d="M11 64Q9 64 7 63Q4 63 2 62Q0 62 0 60Q0 59 1 59Q2 58 3 58Q4 58 5 57Q6 57 7 56Q7 55 7 53Q7 52 7 51Q7 50 7 49Q7 46 7 44Q8 41 10 39Q12 37 14 36Q16 35 18 34Q20 33 23 31Q21 31 19 31Q14 31 10 29Q6 27 3 24Q1 20 1 16Q1 10 4 7Q6 3 10 2Q15 0 18 0Q23 0 26 1Q28 2 31 4L29 8Q28 7 25 7Q21 7 18 10Q15 12 15 18Q15 22 17 25Q19 27 23 27Q26 27 28 25Q30 23 32 21Q34 18 37 15Q41 12 47 9Q53 6 61 6Q71 6 79 10Q86 13 91 20Q95 26 95 35Q95 39 94 44Q92 48 89 51Q85 55 80 57Q74 59 66 59V55Q71 55 74 53Q77 51 78 48Q80 45 80 42Q81 39 81 37Q81 29 78 24Q74 18 69 15Q65 13 59 13Q54 13 49 14Q44 16 40 19Q38 21 36 24Q34 26 34 29Q34 32 36 34Q38 36 41 36Q44 36 46 35Q47 33 47 31Q47 30 47 29Q47 28 46 27L49 26Q51 28 53 30Q54 33 54 36Q54 40 52 43Q50 46 45 46Q40 46 37 42Q33 39 32 34Q32 37 32 40Q32 42 32 44Q32 54 27 59Q21 64 11 64ZM9 60H10Q18 60 21 58Q25 56 27 51Q28 47 28 42Q28 39 28 37Q28 35 28 33Q26 35 25 36Q24 38 22 40Q21 42 21 44Q20 47 20 50Q20 52 19 54Q18 57 16 58Q14 59 12 60Q11 60 9 60Z"></path>
+                  <use href="#fleuron-leaf" transform="translate(216 0) scale(-1 1)"></use>
+                </svg>
+              </span>
             </div>
         </header>
 
@@ -135,12 +142,29 @@
           before: 32,
           after: 32
       },
-      
-  }).mount()
+      breakpoints: {
+          1024: {
+              perView: 2,
+              gap: 16,
+              peek: {
+                  before: 24,
+                  after: 24
+              }
+          },
+          760: {
+              perView: 1,
+              gap: 12,
+              peek: {
+                  before: 24,
+                  after: 24
+              }
+          }
+      }
+  }).mount();
  </script>
 
 </div>
-<hr style="width: 100%" />
+<hr class="section-divider" />
 
 
 <div class="pinned-strip-title">
@@ -163,12 +187,12 @@
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imagesmardiDSCF9523JPG-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imagesmardiDSCF9523JPG-0" class="margin-toggle" />
 <div class="marginnote">
 The first morning of the trek, up to Australian Camp, started with many stairs.
 </div>
-<a href="./images/mardi/DSCF9523.JPG" class="image-gallery" data-gall="gallery01" title="The first morning of the trek, up to Australian Camp, started with many stairs." title="The first morning of the trek, up to Australian Camp, started with many stairs."><img src="./images/mardi/DSCF9523.JPG" title="The first morning of the trek, up to Australian Camp, started with many stairs." alt="Steps up to the Australian camp" /></a>
+<a href="./images/mardi/DSCF9523.JPG" class="image-gallery" data-gall="gallery01" title="The first morning of the trek, up to Australian Camp, started with many stairs."><img src="./images/mardi/DSCF9523.JPG" title="The first morning of the trek, up to Australian Camp, started with many stairs." alt="Steps up to the Australian camp" /></a>
 </figure>
 <p>One of the items on my TODO list in Nepal was to go trekking in the Annapurna
 region. The most famous option is the <em>Annapurna Base Camp</em> (ABC) trek, which is
@@ -201,12 +225,12 @@ definitely didn’t disappoint either.</p>
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imagesvaranasiDSCF9477JPG-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imagesvaranasiDSCF9477JPG-0" class="margin-toggle" />
 <div class="marginnote">
 Boats moored on a ghat of the Ganges.
 </div>
-<a href="./images/varanasi/DSCF9477.JPG" class="image-gallery" data-gall="gallery01" title="Boats moored on a ghat of the Ganges." title="Boats moored on a ghat of the Ganges."><img src="./images/varanasi/DSCF9477.JPG" title="Boats moored on a ghat of the Ganges." alt="Boats moored on a Ghat" /></a>
+<a href="./images/varanasi/DSCF9477.JPG" class="image-gallery" data-gall="gallery01" title="Boats moored on a ghat of the Ganges."><img src="./images/varanasi/DSCF9477.JPG" title="Boats moored on a ghat of the Ganges." alt="Boats moored on a Ghat" /></a>
 </figure>
 <p>Varanasi is one of the world’s oldest continuously inhabited cities and frankly
 it shows in some less than ideal ways: the oldest parts of the city consist of
@@ -241,12 +265,12 @@ place a very “charming” medieval feel, but it’s not for the faint of heart
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imageskashmirDSCF9257JPG-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imageskashmirDSCF9257JPG-0" class="margin-toggle" />
 <div class="marginnote">
 The sun sets over Dal Lake on a hazy autumn day in Srinagar.
 </div>
-<a href="./images/kashmir/DSCF9257.JPG" class="image-gallery" data-gall="gallery01" title="The sun sets over Dal Lake on a hazy autumn day in Srinagar." title="The sun sets over Dal Lake on a hazy autumn day in Srinagar."><img src="./images/kashmir/DSCF9257.JPG" title="The sun sets over Dal Lake on a hazy autumn day in Srinagar." alt="Steps up to the Australian camp" /></a>
+<a href="./images/kashmir/DSCF9257.JPG" class="image-gallery" data-gall="gallery01" title="The sun sets over Dal Lake on a hazy autumn day in Srinagar."><img src="./images/kashmir/DSCF9257.JPG" title="The sun sets over Dal Lake on a hazy autumn day in Srinagar." alt="Steps up to the Australian camp" /></a>
 </figure>
 <p>The best part of a trip are always the unexpected turns and surprises. For
 me, this manifested itself while I was walking down the street from New Delhi
@@ -283,12 +307,12 @@ itinerary and send me to somewhere entirely unexpected!</p>
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imagesDSCF8806JPG-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imagesDSCF8806JPG-0" class="margin-toggle" />
 <div class="marginnote">
 A view of the tea fields in the Kennan Devan hills near Munnar, Kerala.
 </div>
-<a href="./images/DSCF8806.JPG" class="image-gallery" data-gall="gallery01" title="A view of the tea fields in the Kennan Devan hills near Munnar, Kerala." title="A view of the tea fields in the Kennan Devan hills near Munnar, Kerala."><img src="./images/DSCF8806.JPG" title="A view of the tea fields in the Kennan Devan hills near Munnar, Kerala." alt="View of the tea fields in Munnar" /></a>
+<a href="./images/DSCF8806.JPG" class="image-gallery" data-gall="gallery01" title="A view of the tea fields in the Kennan Devan hills near Munnar, Kerala."><img src="./images/DSCF8806.JPG" title="A view of the tea fields in the Kennan Devan hills near Munnar, Kerala." alt="View of the tea fields in Munnar" /></a>
 </figure>
 <p>After having experienced the hustle and bustle of Bangalore, the next plan was
 to explore Kerala, a state which is located on the tropical south-western tip of
@@ -324,12 +348,12 @@ love a bit of communism too it turns out.</p>
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imagesDSCF8688JPG-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imagesDSCF8688JPG-0" class="margin-toggle" />
 <div class="marginnote">
 A streetscape in a slightly edgy neighbourhood in Bangalore.
 </div>
-<a href="./images/DSCF8688.JPG" class="image-gallery" data-gall="gallery01" title="A streetscape in a slightly edgy neighbourhood in Bangalore." title="A streetscape in a slightly edgy neighbourhood in Bangalore."><img src="./images/DSCF8688.JPG" title="A streetscape in a slightly edgy neighbourhood in Bangalore." alt="Street scene in Bangalore" /></a>
+<a href="./images/DSCF8688.JPG" class="image-gallery" data-gall="gallery01" title="A streetscape in a slightly edgy neighbourhood in Bangalore."><img src="./images/DSCF8688.JPG" title="A streetscape in a slightly edgy neighbourhood in Bangalore." alt="Street scene in Bangalore" /></a>
 </figure>
 <p>Bangalore, which is known as India’s “silicon valley”, was my first port of call
 for my trip to India. It was the winter semester break and I had just been
@@ -361,12 +385,12 @@ present with the overwhelming feeling of newness that all travelers crave.</p>
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imagesibmquantumcompjpg-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imagesibmquantumcompjpg-0" class="margin-toggle" />
 <div class="marginnote">
 Bells and whistles: unless you have one of these in your cupboard, you might have to settle for classical simulation.
 </div>
-<a href="./images/ibm_quantum_comp.jpg" class="image-gallery" data-gall="gallery01" title="Bells and whistles: unless you have one of these in your cupboard, you might have to settle for classical simulation." title="Bells and whistles: unless you have one of these in your cupboard, you might have to settle for classical simulation."><img src="./images/ibm_quantum_comp.jpg" title="Bells and whistles: unless you have one of these in your cupboard, you might have to settle for classical simulation." alt="IBM Quantum Computer" /></a>
+<a href="./images/ibm_quantum_comp.jpg" class="image-gallery" data-gall="gallery01" title="Bells and whistles: unless you have one of these in your cupboard, you might have to settle for classical simulation."><img src="./images/ibm_quantum_comp.jpg" title="Bells and whistles: unless you have one of these in your cupboard, you might have to settle for classical simulation." alt="IBM Quantum Computer" /></a>
 </figure>
 <p>I was recently playing around with a research artefact from the paper
 <a href="https://cs.nyu.edu/~shw8119/24/qce24-grafeyn.pdf">Grafeyn</a> which implemented some
@@ -395,12 +419,12 @@ that doubly piqued my interest! Here’s what the paper has to say about itself�
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imagesDSCF8603JPG-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imagesDSCF8603JPG-0" class="margin-toggle" />
 <div class="marginnote">
 Amerigo Vespucci being towed back into port.
 </div>
-<a href="./images/DSCF8603.JPG" class="image-gallery" data-gall="gallery01" title="Amerigo Vespucci being towed back into port." title="Amerigo Vespucci being towed back into port."><img src="./images/DSCF8603.JPG" title="Amerigo Vespucci being towed back into port." alt="The sailing ship returning" /></a>
+<a href="./images/DSCF8603.JPG" class="image-gallery" data-gall="gallery01" title="Amerigo Vespucci being towed back into port."><img src="./images/DSCF8603.JPG" title="Amerigo Vespucci being towed back into port." alt="The sailing ship returning" /></a>
 </figure>
 <p>I was returning to Triest on the coach, when overhead a troupe of fighter jets
 flew right over us, emanating smoke trails in the colours of the Italian flag
@@ -430,12 +454,12 @@ the Amerigo Vespucci to Italy after a two-year long tour around the world.</p>
             <article>
             <section class="sans">
             <figure>
-<label for="mn0" class="margin-toggle">⊕</label>
-<input type="checkbox" id="mn0" class="margin-toggle" />
+<label for="mn-imagesDSCF8457JPG-0" class="margin-toggle">⊕</label>
+<input type="checkbox" id="mn-imagesDSCF8457JPG-0" class="margin-toggle" />
 <div class="marginnote">
 The gloomy weather in February keeps all but the most keen tourists away.
 </div>
-<a href="./images/DSCF8457.JPG" class="image-gallery" data-gall="gallery01" title="The gloomy weather in February keeps all but the most keen tourists away." title="The gloomy weather in February keeps all but the most keen tourists away."><img src="./images/DSCF8457.JPG" title="The gloomy weather in February keeps all but the most keen tourists away." alt="View of the Grand Canal in Winter" /></a>
+<a href="./images/DSCF8457.JPG" class="image-gallery" data-gall="gallery01" title="The gloomy weather in February keeps all but the most keen tourists away."><img src="./images/DSCF8457.JPG" title="The gloomy weather in February keeps all but the most keen tourists away." alt="View of the Grand Canal in Winter" /></a>
 </figure>
 <p>I’ve long been putting off visiting Venice as it has a reputation of being one
 of the most touristy places on Earth. It’s known as a place where the streets
@@ -488,8 +512,13 @@ visit.</p>
         </main>
 
         <footer>
-            <div class="embellished-hr">
-              <span class="fleurons">🙥 🙧</span>
+            <div class="embellished-hr" role="separator" aria-hidden="true">
+              <span class="fleurons">
+                <svg class="fleuron-svg" viewBox="0 0 216 64" width="54" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+                  <use href="#fleuron-leaf"></use>
+                  <use href="#fleuron-leaf" transform="translate(216 0) scale(-1 1)"></use>
+                </svg>
+              </span>
             </div>
            © 2026 Dan Vonk. All Rights Reserved. Site proudly generated by
             <a href="http://jaspervdj.be/hakyll">Hakyll</a>.
