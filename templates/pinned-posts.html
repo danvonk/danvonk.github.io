@@ -53,9 +53,26 @@
           before: 32,
           after: 32
       },
-      
-  }).mount()
+      breakpoints: {
+          1024: {
+              perView: 2,
+              gap: 16,
+              peek: {
+                  before: 24,
+                  after: 24
+              }
+          },
+          760: {
+              perView: 1,
+              gap: 12,
+              peek: {
+                  before: 24,
+                  after: 24
+              }
+          }
+      }
+  }).mount();
  </script>
 
 </div>
-<hr style="width: 100%"/>
+<hr class="section-divider" />

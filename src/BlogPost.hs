@@ -10,6 +10,7 @@ module BlogPost
 where
 
 import Control.Monad.State (State, evalState, get, put)
+import Data.Char (isAlphaNum, isAscii)
 import qualified Data.Text as T
 import Hakyll
 import Text.Pandoc.Builder (emptyCaption)
@@ -46,25 +47,30 @@ mkFigure :: VenoBoxOptions -> Block -> MarginNote Block
 mkFigure opts (Plain [Image attrs@(ids, cls, kvs) inls target]) = do
   num <- get
   put (num + 1)
-  let checkBoxLabel = RawBlock "html" (T.pack $ "<label for=\"mn" ++ show num ++ "\" class=\"margin-toggle\">&#8853;</label>")
-  let checkBox = RawBlock "html" (T.pack $ "<input type=\"checkbox\" id=\"mn" ++ show num ++ "\" class=\"margin-toggle\"/>")
+  let slug = T.filter (\c -> isAscii c && isAlphaNum c) (fst target)
+  let mnId = "mn-" ++ T.unpack slug ++ "-" ++ show num
+  let checkBoxLabel = RawBlock "html" (T.pack $ "<label for=\"" ++ mnId ++ "\" class=\"margin-toggle\">&#8853;</label>")
+  let checkBox = RawBlock "html" (T.pack $ "<input type=\"checkbox\" id=\"" ++ mnId ++ "\" class=\"margin-toggle\"/>")
+  let marginBlocks =
+        if T.null (snd target)
+          then []
+          else [checkBoxLabel, checkBox, captionDiv]
   pure $
     Figure
       nullAttr
       emptyCaption
       -- blocks contained in the figure:
       -- label and checkbox are for margin note toggle
-      [ checkBoxLabel,
-        checkBox,
-        captionDiv,
-        -- wrap the image in a link for the lightbox. Use the image alt text as a title for the lightbox
-        Plain
-          [ Link
-              (ids, galleryClass opts : cls, [("data-gall", defaultGallery opts), ("title", snd target)] ++ kvs)
-              [Image attrs inls target]
-              target
-          ]
-      ]
+      ( marginBlocks
+          ++ [ -- wrap the image in a link for the lightbox. Pandoc uses snd target as the title attribute.
+               Plain
+                 [ Link
+                     (ids, galleryClass opts : cls, ("data-gall", defaultGallery opts) : kvs)
+                     [Image attrs inls target]
+                     target
+                 ]
+             ]
+      )
   where
     -- make the div tag for the margin note
     captionAttr = (T.empty, ["marginnote"], [])
