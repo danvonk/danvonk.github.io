@@ -6,6 +6,7 @@ module BlogPost
   ( usingVenoBox,
     defaultVenoBoxOptions,
     blogPostCompiler,
+    toThumbUrl,
   )
 where
 
@@ -43,12 +44,37 @@ defaultVenoBoxOptions =
 usingVenoBox :: VenoBoxOptions -> Pandoc -> Pandoc
 usingVenoBox opts (Pandoc meta blocks) = Pandoc meta $ evalState (walkM (mkFigure opts) blocks) 0
 
+toThumbUrl :: T.Text -> T.Text
+toThumbUrl url =
+  let pathPart = T.toLower (T.takeWhile (\c -> c /= '?' && c /= '#') url)
+      isThumbExt = any (`T.isSuffixOf` pathPart) [".jpg", ".jpeg"]
+   in if not isThumbExt
+        then url
+        else case T.stripPrefix "/images/" url of
+          Just rest
+            | "thumbs/" `T.isPrefixOf` rest -> url
+            | otherwise -> "/images/thumbs/" <> rest
+          Nothing -> case T.stripPrefix "images/" url of
+            Just rest
+              | "thumbs/" `T.isPrefixOf` rest -> "/" <> url
+              | otherwise -> "/images/thumbs/" <> rest
+            Nothing -> url
+
+addAttrIfMissing :: T.Text -> T.Text -> [(T.Text, T.Text)] -> [(T.Text, T.Text)]
+addAttrIfMissing key val attrsList =
+  if any ((== key) . fst) attrsList
+    then attrsList
+    else attrsList ++ [(key, val)]
+
 mkFigure :: VenoBoxOptions -> Block -> MarginNote Block
-mkFigure opts (Plain [Image attrs@(ids, cls, kvs) inls target]) = do
+mkFigure opts (Plain [Image (ids, cls, kvs) inls target]) = do
   num <- get
   put (num + 1)
   let slug = T.filter (\c -> isAscii c && isAlphaNum c) (fst target)
   let mnId = "mn-" ++ T.unpack slug ++ "-" ++ show num
+  let imgKvs = addAttrIfMissing "decoding" "async" (addAttrIfMissing "loading" "lazy" kvs)
+  let imgAttrs = (ids, cls, imgKvs)
+  let thumbTarget = (toThumbUrl (fst target), snd target)
   let checkBoxLabel = RawBlock "html" (T.pack $ "<label for=\"" ++ mnId ++ "\" class=\"margin-toggle\">&#8853;</label>")
   let checkBox = RawBlock "html" (T.pack $ "<input type=\"checkbox\" id=\"" ++ mnId ++ "\" class=\"margin-toggle\"/>")
   let marginBlocks =
@@ -63,10 +89,11 @@ mkFigure opts (Plain [Image attrs@(ids, cls, kvs) inls target]) = do
       -- label and checkbox are for margin note toggle
       ( marginBlocks
           ++ [ -- wrap the image in a link for the lightbox. Pandoc uses snd target as the title attribute.
+               -- Link points to full-resolution original; inner Image uses the compressed thumbnail.
                Plain
                  [ Link
                      (ids, galleryClass opts : cls, ("data-gall", defaultGallery opts) : kvs)
-                     [Image attrs inls target]
+                     [Image imgAttrs inls thumbTarget]
                      target
                  ]
              ]

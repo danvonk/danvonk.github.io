@@ -6,10 +6,12 @@ cabal-version:      >= 1.10
 executable site
   main-is:          site.hs
   build-depends:    base == 4.*,
+                    bytestring >= 0.11,
                     text >= 1.2.5.0,
                     mtl >= 2.2.2,
                     hakyll >= 4.16.0.0,
                     hakyll-images >= 1.2.1,
+                    JuicyPixels >= 3.3,
                     pandoc-sidenote >= 0.23.0.0,
                     pandoc-types >= 1.23,
                     pandoc >= 3.1,

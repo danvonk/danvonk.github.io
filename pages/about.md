@@ -3,7 +3,7 @@ title: About
 ---
 
 <article class="sans">
-<img src="/images/DSCF7223.JPG" alt="Dan Vonk" class="about-portrait" width="400" height="600" />
+<img src="/images/thumbs/DSCF7223.JPG" alt="Dan Vonk" class="about-portrait" width="400" height="600" decoding="async" />
 
 <section>
 I'm Dan Vonk.

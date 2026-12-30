@@ -18,9 +18,9 @@
             <a href="$url$">$title$</a>
           </h2>
 
-          $if(image)$
+          $if(thumbImage)$
             <a class="pinned-card-image" href="$url$">
-              <img src="$image$" alt="$title$">
+              <img src="$thumbImage$" alt="$title$" loading="lazy" decoding="async">
             </a>
 
           $endif$
