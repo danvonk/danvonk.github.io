@@ -1,28 +1,65 @@
 name: Hakyll Build and Deploy
-on: [push]
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+    inputs:
+      clean:
+        description: "Skip cached Hakyll _cache and perform a full rebuild"
+        type: boolean
+        required: false
+        default: false
+
 permissions:
   contents: write
+  id-token: write
+
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Cache stack folder
-      uses: actions/cache@v3
-      with:
-        path: ~/.stack
-        key: ${{ runner.os }}-${{ hashFiles('stack.yaml') }}
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
 
-    - name: Build Site
-      run: |
-        stack --no-nix --system-ghc build
-        stack --no-nix --system-ghc exec site clean
-        stack --no-nix --system-ghc exec site build
+      - name: Setup Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@main
 
-    - name: Deploy to Github Pages
-      uses: JamesIves/github-pages-deploy-action@v4
-      with:
-        folder: _site
+      - name: Build site generator
+        run: nix build
+
+      - name: Restore Hakyll cache
+        if: ${{ !inputs.clean }}
+        uses: actions/cache/restore@v4
+        with:
+          path: _cache
+          key: ${{ runner.os }}-hakyll-cache-${{ hashFiles('src/**', 'danvonk.cabal') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-hakyll-cache-${{ hashFiles('src/**', 'danvonk.cabal') }}-
+
+      - name: Build and verify site
+        env:
+          LANG: C.UTF-8
+          LC_ALL: C.UTF-8
+        run: |
+          if [ "${{ inputs.clean }}" = "true" ]; then
+            ./result/bin/site clean
+          fi
+          ./result/bin/site build
+          ./result/bin/site check
+
+      - name: Save Hakyll cache
+        uses: actions/cache/save@v4
+        with:
+          path: _cache
+          key: ${{ runner.os }}-hakyll-cache-${{ hashFiles('src/**', 'danvonk.cabal') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site

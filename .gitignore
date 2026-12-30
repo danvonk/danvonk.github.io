@@ -32,3 +32,7 @@ web/releases.markdown
 
 .direnv/
 .envrc
+
+# Nix build result symlinks
+result
+result-*

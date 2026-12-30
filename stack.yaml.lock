@@ -5,27 +5,6 @@
 
 packages:
 - completed:
-    hackage: mtl-2.3.1@sha256:5377696d7315e2ef31a8d15d67b22d733c20cac2caf8b26756ff8524c8217e6d,1868
-    pantry-tree:
-      sha256: ac3cf1dc9ef397512d4bf8f2c3fbe4d64fb8aabd253288b34bf86c09ae234d4f
-      size: 1853
-  original:
-    hackage: mtl-2.3.1
-- completed:
-    hackage: containers-0.6.8@sha256:bb2bec1bbc6b39a7c97cd95e056a5698ec45beb5d8feb6caae12af64e4bd823c,2670
-    pantry-tree:
-      sha256: 62d0b7f21a9f298867bbf0acae201d1fe4e32d309b4085a52c037eb551852811
-      size: 2954
-  original:
-    hackage: containers-0.6.8
-- completed:
-    hackage: hakyll-4.16.6.0@sha256:47a996f05ee8a7ebde34b487efc00dba640c95a355e964d3884aa1337023df70,10336
-    pantry-tree:
-      sha256: 943269512d65525f8cbc93ca44e6b12b43d60c975fe8d46994620c644a20d29e
-      size: 9414
-  original:
-    hackage: hakyll-4.16.6.0
-- completed:
     hackage: hakyll-images-1.2.1@sha256:80081815d381096cce424efe8edbb668ae4bba78e9b022830f7a49276e5a8fe2,2358
     pantry-tree:
       sha256: 5369ab76fa5c1f9ca05dbe912e89501e5ee6acc347321309e3fe94417fadb8cb
@@ -33,26 +12,12 @@ packages:
   original:
     hackage: hakyll-images-1.2.1
 - completed:
-    hackage: pandoc-types-1.23.1@sha256:6dacc1466ee516264a64a0975abbed435d4c732315674c32fee9fb3e70fcca0b,4095
-    pantry-tree:
-      sha256: 042ef7350ca77f058368f928595a932334c26f5f82cf07607ccd29cdff609f2e
-      size: 799
-  original:
-    hackage: pandoc-types-1.23.1
-- completed:
     hackage: pandoc-sidenote-0.23.0.0@sha256:11b3a4d28fb3d40e38fbd671589aa65da7493c0dfec52fd32f2dd34eed82e021,1643
     pantry-tree:
       sha256: 400b3ae0571f9ec9c2643b5d72f3caf31982752ab5988a5364e87c79a371a4ee
       size: 322
   original:
     hackage: pandoc-sidenote-0.23.0.0
-- completed:
-    hackage: pandoc-3.6@sha256:5de18dc458f1bebc2d0cf8a6998c88f128c2ce71c204ca9698a13af58954c776,39662
-    pantry-tree:
-      sha256: 6de369c2acdb9219b4d4ba3b2981829125094b1c79f1c736e93f8633fd666a7f
-      size: 158668
-  original:
-    hackage: pandoc-3.6
 snapshots:
 - completed:
     sha256: a3501d1b61a539371d85305fe73e1134fc08e7c97498a42952455f011fd97ecf

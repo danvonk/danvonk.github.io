@@ -9,8 +9,42 @@
         pkgs = nixpkgs.legacyPackages.${system};
 
         hPkgs =
-          pkgs.haskell.packages."ghc984"; # need to match Stackage LTS version
-        # from stack.yaml resolver
+          pkgs.haskell.packages."ghc984"; # matches Stackage lts-23.25 in stack.yaml
+
+        # Include only Haskell build files so images/, posts/, _site/, _cache/,
+        # etc. are never copied into the Nix store or invalidate `site` builds.
+        siteSrc = pkgs.lib.fileset.toSource {
+          root = ./.;
+          fileset = pkgs.lib.fileset.unions [
+            ./danvonk.cabal
+            (pkgs.lib.fileset.fileFilter (file: file.hasExt "hs") ./src)
+          ];
+        };
+
+        # nixpkgs nixos-25.05 ships hakyll-images 1.3.0, which changed the
+        # signature of `ensureFit` (DynamicImage -> WithMetadata DynamicImage).
+        # Pin 1.2.1 to match stack.yaml while keeping all heavy deps cached.
+        hakyll-images-1_2_1 = hPkgs.callCabal2nix "hakyll-images" (pkgs.fetchzip {
+          url = "https://hackage.haskell.org/package/hakyll-images-1.2.1/hakyll-images-1.2.1.tar.gz";
+          sha256 = "1p6f01wv4ckcy63bk3p99cwradfg3mnlxlsrxhr3x2v5qvhg6hhx";
+        }) { };
+
+        # Build the Hakyll `site` executable from nixpkgs binary-cached deps and
+        # wrap it with UTF-8 locale data so Unicode/© works on non-NixOS Linux.
+        sitePkg = pkgs.haskell.lib.overrideCabal
+          (pkgs.haskell.lib.justStaticExecutables
+            (hPkgs.callCabal2nix "danvonk" siteSrc {
+              hakyll-images = hakyll-images-1_2_1;
+            }))
+          (old: {
+            buildTools = (old.buildTools or [ ]) ++ [ pkgs.makeWrapper ];
+            postInstall = (old.postInstall or "") + ''
+              wrapProgram "$out/bin/site" \
+                --set LANG "C.UTF-8" \
+                --set LC_ALL "C.UTF-8"${pkgs.lib.optionalString pkgs.stdenv.isLinux '' \
+                --set LOCALE_ARCHIVE "${pkgs.glibcLocalesUtf8}/lib/locale/locale-archive"''}
+            '';
+          });
 
         myDevTools = [
           hPkgs.ghc # GHC compiler in the desired version (will be available on PATH)
@@ -45,6 +79,11 @@
           '';
         };
       in {
+        packages = {
+          default = sitePkg;
+          site = sitePkg;
+        };
+
         devShells.default = pkgs.mkShell {
           buildInputs = myDevTools;
 
